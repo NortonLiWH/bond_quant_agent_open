@@ -51,6 +51,9 @@ DM API/pdf_output.txt
 # 发布审阅证据与本地备份（归档用，不入库）
 .trae/release/
 
+# 纯净包构建产物（公开仓库独立维护，不在本仓库跟踪）
+dist/
+
 # IDE
 .vscode/
 .idea/
