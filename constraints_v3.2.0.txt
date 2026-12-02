@@ -1,0 +1,21 @@
+# 债券量化分析 Agent v3.2.0 依赖锁定（用于可复现安装）
+# 用法：pip install -r requirements_llm.txt -c constraints_v3.2.0.txt
+# 版本取自 2026-12-02 已验证可运行环境；torch 为 PyPI 默认构建（GPU 用户可自行替换）
+langchain-openai==1.4.1
+langchain-core==1.5.1
+langgraph==1.2.9
+langgraph-checkpoint-sqlite==3.1.2
+langsmith==0.10.10
+openai==2.49.0
+pydantic==2.12.4
+pandas==2.3.3
+numpy==2.4.4
+scikit-learn==1.7.2
+torch==2.6.0
+matplotlib==3.10.6
+langchain-mcp-adapters==0.3.2
+mcp==1.30.0
+gmssl==3.2.2
+rich==14.2.0
+streamlit==1.51.0
+pytest==8.4.2

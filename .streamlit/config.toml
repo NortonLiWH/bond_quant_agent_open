@@ -1,0 +1,13 @@
+# Streamlit 服务配置（web_main.py 以项目根为 cwd 启动，自动读取本文件）
+[browser]
+# 关闭匿名使用统计（消除启动时的 Collecting usage statistics 提示）
+gatherUsageStats = false
+
+[theme]
+# 专业金融蓝主题（2026-09-11 界面美化）
+base = "light"
+primaryColor = "#1B6DC1"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F7FC"
+textColor = "#1F2A3A"
+font = "sans serif"

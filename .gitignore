@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# SQLite 数据库（二进制文件，不适合 git 追踪；2026-09-02 迁移至包内，路径同步更新）
+bond_quant_agent/data/quant_platform.db
+
+# CSV 数据文件
+*.csv
+
+# 数据缓存
+temporal_data/raw/dm_api_cache/
+
+# 运行时产物（临时数据 / 分析快照 / 生成报告，不入库）
+temporal_data/
+
+# 环境
+.env
+*.env
+
+# 密钥
+set_env.ps1
+
+# ── 存储分区（2026-09-28 重构后）：运行时数据不入库 ──
+# 注意：Factorsbase/factors/（因子代码包）与 Database/templates/（报告模板）保持跟踪
+Database/factor_analysis/
+Database/factor_memory/
+Database/o_layer/
+Database/reports/
+Database/chat_history/
+Database/raw/
+Database/models/
+Database/loop/
+Factorsbase/*.json
+
+# ── 会话要素库（2026-11-18 运行架构）：运行缓存不入库 ──
+Sessionbase/
+# 旧会话区（迁移前遗留，启动时自动迁入 Sessionbase/）
+Database/chat_sessions/
+
+# DM API 供应商目录：密钥与运行时数据不入库（手册/脚本可跟踪）
+DM API/密钥.txt
+DM API/memory/
+DM API/pdf_output.txt
+
+# 测试/截图缓存
+.pytest_cache/
+.screenshots/
+
+# 发布审阅证据与本地备份（归档用，不入库）
+.trae/release/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

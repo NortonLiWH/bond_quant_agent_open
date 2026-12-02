@@ -1,0 +1,47 @@
+# 债券量化分析 Agent - 全项目依赖清单
+# 覆盖范围：感知层（CLI + Web）、LLM/Agent 框架、数据处理与量化建模、图表输出、数据接口、测试
+# 安装命令（推荐锁定版本）：pip install -r requirements_llm.txt -c constraints_v3.2.0.txt
+
+# ═══ Agent 框架层（LangChain + LangGraph，LLM 调度中枢）═══
+langchain-openai>=0.3
+langchain-core>=0.3
+langgraph>=0.2
+# 会话记忆持久化：SqliteSaver 落 Sessionbase/checkpoints.sqlite（2026-10-20 起，进程重启不丢会话）
+langgraph-checkpoint-sqlite>=3.1.2
+# LangSmith 可观测性（全链路 trace，langchain-core 自带依赖，显式声明便于启用上报）
+langsmith>=0.1
+# LLM API 客户端
+openai>=1.0.0
+# 工具参数模型（代码中直接 import，随 langchain-core 安装，显式声明保证可独立升级）
+pydantic>=2.5
+
+# ═══ 数据处理与量化建模层（因子计算 + ML_SG 机器学习工作流）═══
+pandas>=2.0
+numpy>=1.24
+scikit-learn>=1.3
+# 深度学习框架（RNN 模型：PyTorch LSTM 时序分类，tools/model/rnn_model.py）
+torch>=2.0
+
+# ═══ 图表输出层（K线图 / 走势图 PNG，供 Web 内嵌显示）═══
+matplotlib>=3.7
+
+# ═══ 数据接口层（DM Quant 行情 API 专有 SDK）═══
+# DM 官方私有 SDK，PyPI 不提供；请从 DM 获取 wheel 后离线安装：
+#   pip install dm_quant_api_client-0.2.2-py3-none-any.whl
+# 未安装时 Agent 可启动，但 dm_api 数据工具不可用（启动日志会提示）。
+# SDK 的公开依赖（SM4 加密）仍需在线安装：
+gmssl>=3.2
+# dm-quant-api-client>=0.2.2
+# 森浦 qeubee MCP 接入（远端数据工具轨，2026-11-13）
+# 注意：适配器 0.3.2 硬性要求 mcp<2（2.x 的 streamable_http 接口已变更，装 2.x 会 ImportError）
+langchain-mcp-adapters==0.3.2
+mcp>=1.24,<2
+
+# ═══ 感知层（CLI + Web 双通道）═══
+# CLI 美化输出
+rich>=13.0.0
+# Web 界面（python web_main.py 启动）
+streamlit>=1.36
+
+# ═══ 测试（tests/ 三层测试套件）═══
+pytest>=7.0
