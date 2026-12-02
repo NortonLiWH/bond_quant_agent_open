@@ -2,7 +2,9 @@
 
 > 基于 LangChain + LangGraph 的智能债券量化分析平台 · **v3.2.0**
 
-> **说明**：本仓库为公开纯净版，包含运行所需源码、因子库代码、报告模板、入口脚本、依赖清单、使用说明与架构文档；**不含** `tests/`、发布物料、运行数据、缓存、日志、密钥与 Git 历史。首次启动会自动创建 `Database/`、`Sessionbase/` 等运行目录。
+> **说明**：本仓库为公开纯净版，包含运行所需源码、因子库代码、报告模板、入口脚本、依赖清单、使用说明与架构文档；
+> **不含** 数据源、发布物料、运行数据、缓存、日志、密钥与 Git 历史。
+> 首次启动会自动创建 `Database/`、`Sessionbase/` 等运行目录。
 
 ---
 
@@ -14,16 +16,16 @@
 
 ```bash
 pip install -r requirements_llm.txt -c constraints_v3.2.0.txt
-# DM 官方私有 SDK（PyPI 不提供）：从 DM 获取 wheel 后离线安装
-pip install dm_quant_api_client-0.2.2-py3-none-any.whl
 ```
 
 ### 2. 配置密钥
 
 ```bash
 copy .env.example .env
-# 编辑 .env，填入 DEEPSEEK_API_KEY / DM_APP_KEY / DM_SM4_KEY
-# 可选：QEUBEE_MCP_ACCESS_KEY（未配置自动降级）
+
+本项目使用DeepSeek-V4.1作为默认模型，可支持多模型切换
+
+# 编辑 .env，填入 DEEPSEEK_API_KEY
 ```
 
 ### 3. 启动
@@ -33,13 +35,7 @@ python web_main.py                  # Web，默认 8501
 python web_main.py --port 8503      # 验证端口
 python agent_main.py                # CLI
 ```
-
-默认模型 `deepseek-flash`，可用 `--model` / `--base-url` 切换。
-
----
-
 ## 仓库结构
-
 ```
 bond_quant_agent/        # 核心包（感知层 / 大脑层 / 工作层 / 记忆层）
 Factorsbase/             # 因子库代码（C/F 两层、评估指标）
@@ -80,11 +76,6 @@ constraints_v3.2.0.txt   # 已验证版本锁定
 ④ 记忆层   短期 / 长期 / 外部知识库 / 情节
 ```
 
-- **2 库**：因子库 `Factorsbase/`（因子定义与计算）+ 数据库 `Database/`（分析结果、因子记忆、报告、模型）
-- **运行架构**：Agent 实例 → 会话空间 → 对话单元；会话要素独立存于 `Sessionbase/`
-- **研判与计算分离**：工作流只负责拉数、清洗、算因子、装素材；观点与报告由 Agent LLM 统一签发
-- **工作流开发**：Skill 开发已进化为工作流开发，是超越 Skill、面向任务的工作流开发
-
 ## 主要功能
 
 | 能力 | 说明 |
@@ -94,17 +85,15 @@ constraints_v3.2.0.txt   # 已验证版本锁定
 | 因子组合与记忆 | 组合槽绑定、组合切换、因子评估结论跨会话沉淀 |
 | 机器学习 | 模型组双层循环：基线 → 超参搜索 → 最优重训 → 逐模型汇总 |
 | 双通道交互 | Web 与 CLI 共用同一 Agent；历史会话、新会话、删除、重启、停止生成 |
-| 确认式保存 | 报告、因子快照、ML 数据包均经用户确认后落盘 |
-| 循环模块 | 按周期或行情条件自动执行工作流，带冷却与单日上限 |
-| MCP 扩展（可选） | 森浦 qeubee 6 个远端数据工具，未配置时自动降级 |
+| 确认式保存 | 报告、因子快照、ML 数据包均经用户确认后落盘数据库 |
+| 循环模块 | 按周期或行情条件自动执行工作流 |
+| MCP 扩展（可选） | 森浦 qeubee|
 
 ---
 
 ## 数据源说明
-
-- 期货行情可直接使用 DM API。
-- 现券 DM K 线需单独开通行情订阅；未订阅时可在工作流中传 `data_source='local'` + `local_kline_file`（文件放 `Database/raw/`），一次一个频率。
-- 本仓库不包含任何本地数据文件与历史分析结果。
+- 行情支持接入Wind、DM、QB等数据源的API/MCP。
+- 支持导入本地数据。
 
 ---
 
